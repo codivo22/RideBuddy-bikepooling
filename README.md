@@ -89,4 +89,4 @@ Seeded accounts:
 
 ## Safety note
 
-BikePool is a student project prototype. It does not process payments, verify legal eligibility, or provide emergency services. Users should follow all local road-safety, helmet, insurance, and passenger rules.
+RideBuddy is a student project prototype. It does not process payments, verify legal eligibility, or provide emergency services. Users should follow all local road-safety, helmet, insurance, and passenger rules.
