@@ -2,7 +2,7 @@
 
 > Share the Ride, Share the Cost.
 
-BikePool connects bike owners travelling on a route with passengers looking for an affordable shared ride. It is a Final-year full-stack project.
+RideBuddy connects bike owners travelling on a route with passengers looking for an affordable shared ride with shared cost. It is a Final-year full-stack web-based project.
 
 ## Technology stack
 
