@@ -11,6 +11,7 @@ import SafetyPage from './pages/SafetyPage';
 import InsightsPage from './pages/InsightsPage';
 import SettingsPage from './pages/SettingsPage';
 import InboxPage from './pages/InboxPage';
+import TermsPage from './pages/TermsPage';
 import './styles/app.css';
 
 export default function App() {
@@ -28,6 +29,7 @@ export default function App() {
     <Route path="/insights" element={<RequireAuth><InsightsPage /></RequireAuth>} />
     <Route path="/settings" element={<RequireAuth><SettingsPage /></RequireAuth>} />
     <Route path="/safety" element={<RequireAuth><SafetyPage /></RequireAuth>} />
+    <Route path="/terms" element={<TermsPage />} />
     <Route path="/admin" element={<RequireAuth admin><AdminPage /></RequireAuth>} />
     <Route path="*" element={<HomePage />} />
   </Route></Routes></BrowserRouter></AuthProvider>;

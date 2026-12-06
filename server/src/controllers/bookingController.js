@@ -8,7 +8,11 @@ const bookingDetails = (query) => query
   .populate('passenger', 'name profilePhoto collegeOrOrganization averageRating reviewCount');
 
 export const createBooking = asyncHandler(async (req, res) => {
-  const { rideId, pickupPoint = '', message = '' } = req.body;
+  const { rideId, pickupPoint = '', message = '', paymentMethod = 'cash' } = req.body;
+  if (!['cash', 'upi', 'wallet', 'later'].includes(paymentMethod)) {
+    res.status(400);
+    throw new Error('Please choose a valid payment method.');
+  }
   const ride = await Ride.findById(rideId);
   if (!ride || ride.status !== 'published' || ride.departureAt <= new Date()) {
     res.status(400);
@@ -22,7 +26,7 @@ export const createBooking = asyncHandler(async (req, res) => {
     res.status(400);
     throw new Error('No seats are available on this ride.');
   }
-  const booking = await Booking.create({ ride: ride._id, passenger: req.user._id, pickupPoint, message });
+  const booking = await Booking.create({ ride: ride._id, passenger: req.user._id, pickupPoint, message, paymentMethod });
   await createNotification({ recipient: ride.owner, type: 'booking_request', title: 'New ride request', message: `${req.user.name} requested a seat on your ride.`, relatedRide: ride._id, relatedBooking: booking._id });
   res.status(201).json({ booking: await bookingDetails(Booking.findById(booking._id)) });
 });

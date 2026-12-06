@@ -8,9 +8,9 @@ export const getMyBikes = asyncHandler(async (req, res) => {
 
 export const createBike = asyncHandler(async (req, res) => {
   const { model, registrationNumber, color = '', availableSeats = 1 } = req.body;
-  if (!model || !registrationNumber) {
+  if (!model) {
     res.status(400);
-    throw new Error('Bike model and registration number are required.');
+    throw new Error('Bike model is required.');
   }
   const bike = await Bike.create({ owner: req.user._id, model, registrationNumber, color, availableSeats });
   res.status(201).json({ bike });
