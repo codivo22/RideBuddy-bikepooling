@@ -1,4 +1,4 @@
-# BikePool - Smart Bike Pooling & Ride-Sharing System
+# RideBuddy - Smart Bikepooling & Ride-Sharing System
 
 > Share the Ride, Share the Cost.
 
