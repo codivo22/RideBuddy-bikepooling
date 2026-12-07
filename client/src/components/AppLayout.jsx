@@ -48,9 +48,9 @@ export default function AppLayout() {
         {user ? <><NavLink className="notification-link" to="/inbox" aria-label={`Inbox${unreadCount ? `, ${unreadCount} unread` : ''}`}><span aria-hidden="true">♢</span>{unreadCount > 0 && <b>{unreadCount > 9 ? '9+' : unreadCount}</b>}</NavLink><div className="profile-menu"><button className="profile-link profile-trigger" type="button" onClick={() => setProfileOpen(!profileOpen)} aria-expanded={profileOpen}><Avatar user={user} size="sm" /><span>{user.name.split(' ')[0]}</span><i>⌄</i></button>{profileOpen && <div className="profile-dropdown"><NavLink to="/profile" onClick={() => setProfileOpen(false)}>My profile</NavLink><NavLink to="/settings" onClick={() => setProfileOpen(false)}>Preferences</NavLink><NavLink to="/dashboard" onClick={() => setProfileOpen(false)}>My rides</NavLink><button type="button" onClick={logout}>Log out</button></div>}</div></> : <><NavLink className="text-button" to="/login">Log in</NavLink><NavLink className="button button-primary" to="/register">Sign Up</NavLink></>}
       </div>
     </header>
-    {welcomeName && <div className="welcome-toast" role="status"><span>✓</span> Hello, {welcomeName}! Welcome back to BikePool.</div>}
+    {welcomeName && <div className="welcome-toast" role="status"><span>✓</span> Welcome back, {welcomeName}!</div>}
     <RealtimeNotifications onCountChange={setUnreadCount} />
     <AnimatePresence mode="wait"><motion.div id="main-content" tabIndex="-1" key={location.pathname} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .24, ease: 'easeOut' }}><Outlet /></motion.div></AnimatePresence>
-    <footer className="footer"><Logo compact /><span>© 2026, BikePool | Share the Ride, Share the Cost | <NavLink to="/terms">T&amp;C Apply.</NavLink></span></footer>
+    <footer className="footer"><Logo compact /><span>© 2026, RideBuddy | Share the Ride, Share the Cost | <NavLink to="/terms">T&amp;C Apply.</NavLink></span></footer>
   </>;
 }

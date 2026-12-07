@@ -9,17 +9,17 @@ const respondWithUser = (res, user, statusCode = 200) => {
 };
 
 export const register = asyncHandler(async (req, res) => {
-  const { name, email, phone, password, collegeOrOrganization = '', profilePhoto = '' } = req.body;
-  if (!name || !email || !phone || !password) {
+  const { name, email, phone, city, country = 'India', password, collegeOrOrganization = '', profilePhoto = '' } = req.body;
+  if (!name || !email || !phone || !city || !password) {
     res.status(400);
-    throw new Error('Name, email, phone, and password are required.');
+    throw new Error('Name, email, phone, city, and password are required.');
   }
   const exists = await User.findOne({ email: email.toLowerCase() });
   if (exists) {
     res.status(409);
     throw new Error('An account with this email already exists.');
   }
-  const user = await User.create({ name, email, phone, password, collegeOrOrganization, profilePhoto });
+  const user = await User.create({ name, email, phone, city, country, password, collegeOrOrganization, profilePhoto });
   respondWithUser(res, user, 201);
 });
 
@@ -40,7 +40,7 @@ export const login = asyncHandler(async (req, res) => {
 export const getMe = asyncHandler(async (req, res) => res.json({ user: publicUser(req.user) }));
 
 export const updateMe = asyncHandler(async (req, res) => {
-  const allowed = ['name', 'phone', 'profilePhoto', 'collegeOrOrganization', 'bio', 'paymentPreference', 'upiId', 'messagePreference'];
+  const allowed = ['name', 'phone', 'city', 'country', 'profilePhoto', 'collegeOrOrganization', 'bio', 'paymentPreference', 'upiId', 'messagePreference'];
   allowed.forEach((field) => {
     if (req.body[field] !== undefined) req.user[field] = req.body[field];
   });
