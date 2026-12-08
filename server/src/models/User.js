@@ -5,7 +5,8 @@ const userSchema = new mongoose.Schema({
   name: { type: String, required: true, trim: true, minlength: 2, maxlength: 60 },
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
   phone: { type: String, required: true, trim: true, maxlength: 20 },
-  city: { type: String, required: true, trim: true, maxlength: 80 },
+  // Registration requires a city, while the default keeps accounts created before this field was added usable.
+  city: { type: String, trim: true, maxlength: 80, default: '' },
   country: { type: String, trim: true, maxlength: 80, default: 'India' },
   password: { type: String, required: true, minlength: 6, select: false },
   profilePhoto: { type: String, default: '' },
