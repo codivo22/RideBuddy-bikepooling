@@ -6,7 +6,7 @@ const bookingSchema = new mongoose.Schema({
   pickupPoint: { type: String, trim: true, maxlength: 140, default: '' },
   message: { type: String, trim: true, maxlength: 250, default: '' },
   paymentMethod: { type: String, enum: ['cash', 'upi', 'wallet', 'later'], default: 'cash' },
-  status: { type: String, enum: ['pending', 'accepted', 'rejected', 'cancelled', 'completed'], default: 'pending', index: true },
+  status: { type: String, enum: ['pending', 'processing', 'accepted', 'rejected', 'cancelled', 'completed'], default: 'pending', index: true },
   respondedAt: Date,
   cancelledAt: Date
 }, { timestamps: true });

@@ -38,7 +38,7 @@ export const getMyRides = asyncHandler(async (req, res) => {
 });
 
 export const createRide = asyncHandler(async (req, res) => {
-  const { bikeId, source, destination, departureAt, contribution, notes = '' } = req.body;
+  const { bikeId, source, destination, departureAt, contribution, notes = '', totalSeats } = req.body;
   const bike = await Bike.findOne({ _id: bikeId, owner: req.user._id, isActive: true });
   if (!bike) {
     res.status(400);
@@ -54,9 +54,14 @@ export const createRide = asyncHandler(async (req, res) => {
     res.status(400);
     throw new Error('Departure time must be in the future.');
   }
+  const capacity = totalSeats === undefined ? bike.availableSeats : Number(totalSeats);
+  if (!Number.isInteger(capacity) || capacity < 1 || capacity > bike.availableSeats) {
+    res.status(400);
+    throw new Error(`Passenger seats must be between 1 and ${bike.availableSeats} for this bike.`);
+  }
   const ride = await Ride.create({
     owner: req.user._id, bike: bike._id, source: cleanSource, destination: cleanDestination,
-    departureAt, totalSeats: bike.availableSeats, availableSeats: bike.availableSeats, contribution, notes
+    departureAt, totalSeats: capacity, availableSeats: capacity, contribution, notes
   });
   const populatedRide = await rideDetails(Ride.findById(ride._id));
   res.status(201).json({ ride: populatedRide });
@@ -74,7 +79,7 @@ export const cancelRide = asyncHandler(async (req, res) => {
   }
   ride.status = 'cancelled';
   await ride.save();
-  const bookings = await Booking.find({ ride: ride._id, status: { $in: ['pending', 'accepted'] } });
+  const bookings = await Booking.find({ ride: ride._id, status: { $in: ['pending', 'processing', 'accepted'] } });
   await Booking.updateMany({ _id: { $in: bookings.map((booking) => booking._id) } }, { status: 'cancelled', cancelledAt: new Date() });
   await Promise.all(bookings.map((booking) => createNotification({
     recipient: booking.passenger, type: 'ride_cancelled', title: 'Ride cancelled',

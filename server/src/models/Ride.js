@@ -15,12 +15,16 @@ const rideSchema = new mongoose.Schema({
   source: { type: locationSchema, required: true },
   destination: { type: locationSchema, required: true },
   departureAt: { type: Date, required: true, index: true },
-  totalSeats: { type: Number, required: true, min: 1, max: 1, default: 1 },
-  availableSeats: { type: Number, required: true, min: 0, max: 1, default: 1 },
+  totalSeats: { type: Number, required: true, min: 1, max: 4, default: 1 },
+  availableSeats: { type: Number, required: true, min: 0, max: 4, default: 1 },
   contribution: { type: Number, required: true, min: 0, max: 5000 },
   notes: { type: String, trim: true, maxlength: 300, default: '' },
   status: { type: String, enum: ['published', 'full', 'completed', 'cancelled'], default: 'published', index: true }
 }, { timestamps: true });
 
 rideSchema.index({ 'source.label': 'text', 'destination.label': 'text' });
+rideSchema.pre('validate', function validateSeatCounts(next) {
+  if (this.availableSeats > this.totalSeats) return next(new Error('Available seats cannot exceed total seats.'));
+  next();
+});
 export default mongoose.model('Ride', rideSchema);
