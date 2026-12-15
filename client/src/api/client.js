@@ -8,5 +8,8 @@ client.interceptors.request.use((config) => {
   return config;
 });
 
-export const getErrorMessage = (error) => error.response?.data?.message || 'Something went wrong. Please try again.';
+export const getErrorMessage = (error) => {
+  if (!error.response) return 'Cannot reach the RideBuddy server. Start the API and confirm MongoDB is connected, then try again.';
+  return error.response.data?.message || 'Something went wrong. Please try again.';
+};
 export default client;
